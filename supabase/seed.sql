@@ -1,0 +1,11 @@
+-- Local dev seed data. Run after creating a test user via Supabase Studio
+-- or `supabase auth` so auth.users has a row to reference, then update
+-- the user_id values below to match.
+
+-- example (replace <USER_ID> with a real auth.users.id from your local instance):
+-- update profiles set username = 'jeff', display_name = 'Jeff', is_public = true where id = '<USER_ID>';
+--
+-- insert into entries (user_id, title, body, start_date, end_date, is_public)
+-- values
+--   ('<USER_ID>', 'First entry', 'Just getting started with the timeline.', current_date, current_date, false),
+--   ('<USER_ID>', 'Weekend trip', 'A short getaway.', current_date - interval '3 days', current_date - interval '1 day', true);
