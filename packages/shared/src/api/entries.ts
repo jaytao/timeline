@@ -141,7 +141,11 @@ export async function createEntry(
       body: values.body ?? null,
       start_date: values.startDate,
       end_date: values.endDate,
+      location: values.location ?? null,
+      category: values.category ?? null,
+      tags: values.tags ?? [],
       is_public: values.isPublic,
+      is_important: values.isImportant,
     })
     .select(ENTRY_SELECT)
     .single();
@@ -160,7 +164,11 @@ export async function updateEntry(
     ...(values.body !== undefined && { body: values.body ?? null }),
     ...(values.startDate !== undefined && { start_date: values.startDate }),
     ...(values.endDate !== undefined && { end_date: values.endDate }),
+    ...(values.location !== undefined && { location: values.location ?? null }),
+    ...(values.category !== undefined && { category: values.category ?? null }),
+    ...(values.tags !== undefined && { tags: values.tags ?? [] }),
     ...(values.isPublic !== undefined && { is_public: values.isPublic }),
+    ...(values.isImportant !== undefined && { is_important: values.isImportant }),
   };
 
   const { data, error } = await client

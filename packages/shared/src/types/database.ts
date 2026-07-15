@@ -21,33 +21,45 @@ export type Database = {
       entries: {
         Row: {
           body: string | null
+          category: string | null
           created_at: string
           end_date: string
           id: string
+          is_important: boolean
           is_public: boolean
+          location: string | null
           start_date: string
+          tags: string[]
           title: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
           body?: string | null
+          category?: string | null
           created_at?: string
           end_date: string
           id?: string
+          is_important?: boolean
           is_public?: boolean
+          location?: string | null
           start_date: string
+          tags?: string[]
           title?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
           body?: string | null
+          category?: string | null
           created_at?: string
           end_date?: string
           id?: string
+          is_important?: boolean
           is_public?: boolean
+          location?: string | null
           start_date?: string
+          tags?: string[]
           title?: string | null
           updated_at?: string
           user_id?: string

@@ -113,11 +113,18 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 16, gap: 12 },
-  center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  title: { fontSize: 20, fontWeight: "600" },
+  container: { flex: 1, padding: 16, gap: 12, backgroundColor: "#fff" },
+  center: { flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: "#fff" },
+  title: { fontSize: 20, fontWeight: "600", color: "#171717" },
   label: { fontSize: 13, color: "#737373" },
-  input: { borderWidth: 1, borderColor: "#ccc", borderRadius: 8, padding: 12 },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    padding: 12,
+    backgroundColor: "#fff",
+    color: "#171717",
+  },
   textarea: { minHeight: 80, textAlignVertical: "top" },
   switchRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   shareRow: { flexDirection: "row", alignItems: "center", gap: 8 },

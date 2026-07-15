@@ -1,7 +1,8 @@
+import { createClient } from "@/lib/supabase/server";
 import { createSecretClient } from "@/lib/supabase/secret";
-import { fetchPublicEntriesPage, getSignedPhotoUrl } from "@timeline/shared";
-import { notFound } from "next/navigation";
-import { PublicEntryCard } from "@/components/timeline/PublicEntryCard";
+import { fetchProfileByUsername } from "@timeline/shared";
+import { notFound, redirect } from "next/navigation";
+import { TimelineFeed } from "@/components/timeline/TimelineFeed";
 
 export default async function PublicTimelinePage({
   params,
@@ -9,34 +10,22 @@ export default async function PublicTimelinePage({
   params: Promise<{ username: string }>;
 }) {
   const { username } = await params;
-  const supabase = createSecretClient();
 
-  const { entries } = await fetchPublicEntriesPage(supabase, username);
-  if (entries.length === 0) notFound();
+  const profile = await fetchProfileByUsername(createSecretClient(), username);
+  if (!profile || !profile.is_public) notFound();
 
-  const entriesWithSignedPhotos = await Promise.all(
-    entries.map(async (entry) => ({
-      ...entry,
-      photos: await Promise.all(
-        entry.photos.map(async (photo) => ({
-          ...photo,
-          url: await getSignedPhotoUrl(supabase, photo.storage_path),
-        })),
-      ),
-    })),
-  );
+  // Who is looking? The public profile stays part of the app for a signed-in
+  // viewer (their nav persists), so we resolve the viewer's session here.
+  const {
+    data: { user },
+  } = await (await createClient()).auth.getUser();
+
+  // Viewing your own public profile: send you to your own editable timeline.
+  if (user?.id === profile.id) redirect("/timeline");
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-6">
-      <h1 className="text-xl font-semibold">@{username}</h1>
-
-      <div className="relative">
-        <div className="absolute inset-y-0 w-px bg-neutral-200" style={{ left: 10 }} />
-
-        {entriesWithSignedPhotos.map((entry) => (
-          <PublicEntryCard key={entry.id} entry={entry} permalinkHref={`/u/${username}/${entry.id}`} />
-        ))}
-      </div>
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col p-6">
+      <TimelineFeed variant="public" username={username} viewerAuthenticated={Boolean(user)} />
     </main>
   );
 }

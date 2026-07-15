@@ -23,6 +23,7 @@ export default function SignupScreen() {
       <TextInput
         style={styles.input}
         placeholder="you@example.com"
+        placeholderTextColor="#9ca3af"
         autoCapitalize="none"
         keyboardType="email-address"
         value={email}
@@ -31,6 +32,7 @@ export default function SignupScreen() {
       <TextInput
         style={styles.input}
         placeholder="password"
+        placeholderTextColor="#9ca3af"
         secureTextEntry
         value={password}
         onChangeText={setPassword}
@@ -48,9 +50,16 @@ export default function SignupScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", padding: 24, gap: 12 },
-  title: { fontSize: 20, fontWeight: "600", marginBottom: 12 },
-  input: { borderWidth: 1, borderColor: "#ccc", borderRadius: 8, padding: 12 },
+  container: { flex: 1, justifyContent: "center", padding: 24, gap: 12, backgroundColor: "#fff" },
+  title: { fontSize: 20, fontWeight: "600", marginBottom: 12, color: "#171717" },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    padding: 12,
+    backgroundColor: "#fff",
+    color: "#171717",
+  },
   error: { marginTop: 12, color: "#dc2626" },
   info: { marginTop: 12, color: "#16a34a" },
   link: { marginTop: 12, color: "#737373", textDecorationLine: "underline" },
